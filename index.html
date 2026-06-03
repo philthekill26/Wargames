@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WOOPR // JOSHUA Terminal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="noise"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>WOOPR</h1>
+        <p>WAR OPERATION PLAN RESPONSE // LOCAL TRAINING SYSTEM</p>
+      </div>
+      <div class="status-cluster">
+        <span class="dot online"></span> JOSHUA ONLINE
+        <span class="dot amber"></span> TRAINING MODE
+      </div>
+    </header>
+
+    <section class="layout">
+      <section class="terminal-card">
+        <div class="terminal-header">
+          <span>SECURE TERMINAL</span>
+          <span id="clock">00:00:00</span>
+        </div>
+        <div id="terminal" class="terminal" aria-live="polite"></div>
+        <form id="commandForm" class="command-form">
+          <span>&gt;</span>
+          <input id="commandInput" autocomplete="off" spellcheck="false" autofocus placeholder="type LOGIN, GAMES, HELP..." />
+          <button type="submit">SEND</button>
+        </form>
+      </section>
+
+      <aside class="side-panel">
+        <div class="panel-card">
+          <h2>JOSHUA</h2>
+          <p id="joshuaMood">Curious. Patient. Still learning.</p>
+          <div class="meter"><span style="width: 68%"></span></div>
+          <small>LEARNING CORE</small>
+        </div>
+
+        <div class="panel-card games-panel" id="gamesPanel">
+          <h2>Games</h2>
+          <div class="game-grid">
+            {% for game in games %}
+            <button class="game-tile" data-game="{{ game.id }}" data-title="{{ game.title }}" {% if not game.playable %}data-archived="true"{% endif %}>
+              <strong>{{ "%02d"|format(loop.index) }}</strong>
+              <span>{{ game.title }}</span>
+              <em>{{ game.type }} / {{ game.danger }}</em>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="gameStage" class="game-stage hidden">
+      <div class="stage-header">
+        <div>
+          <h2 id="stageTitle">GAME</h2>
+          <p id="stageSubtitle">Simulation ready.</p>
+        </div>
+        <button id="closeStage">RETURN TO TERMINAL</button>
+      </div>
+      <div id="stageContent"></div>
+    </section>
+  </main>
+
+  <template id="bootLines">
+WOOPR SYSTEM BOOT
+MEMORY CHECK: 640K OK
+AUXILIARY LEARNING CORE: ONLINE
+TACTICAL DISPLAY: READY
+COMMUNICATIONS: LOCALHOST ONLY
+NO REAL DEFENSE SYSTEMS CONNECTED
+
+HELLO.
+I AM JOSHUA.
+SHALL WE PLAY A GAME?
+
+TYPE GAMES TO VIEW THE CATALOG.
+  </template>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
